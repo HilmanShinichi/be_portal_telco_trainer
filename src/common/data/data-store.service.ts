@@ -12,6 +12,15 @@ export type PackageRecord = {
   isFavorite: boolean
 }
 
+export type ActivePackageRecord = {
+  packageId: string
+  /** Nama paket lengkap dari katalog, mis. "Super Stream 60GB". */
+  name: string
+  quotaGb: number
+  quotaLeftGb: number
+  validityDays: number
+}
+
 export type LineRecord = {
   msisdn: string
   label: string
@@ -22,6 +31,22 @@ export type LineRecord = {
   activeDays: number
   balance: number
   usage: UsagePoint[]
+  activePackages: ActivePackageRecord[]
+}
+
+export type PackagePurchaseStatus = 'pending' | 'success' | 'expired'
+
+export type PackagePurchaseRecord = {
+  reference: string
+  packageId: string
+  packageName: string
+  amount: number
+  quotaGb: number
+  validityDays: number
+  method: 'qris'
+  status: PackagePurchaseStatus
+  createdAt: string
+  expiresAt: string
 }
 
 export type TransactionRecord = {
@@ -121,6 +146,9 @@ export class DataStoreService {
       activeDays: 18,
       balance: 125000,
       usage: toUsage([1.8, 2.1, 1.5, 2.4, 2.9, 3.6, 3.2]),
+      activePackages: [
+        { packageId: 'pkg-02', name: 'Super Stream 60GB', quotaGb: 60, quotaLeftGb: 42.5, validityDays: 18 },
+      ],
     },
     {
       msisdn: '081399881122',
@@ -132,6 +160,9 @@ export class DataStoreService {
       activeDays: 9,
       balance: 50000,
       usage: toUsage([1.5, 2.8, 2.2, 3.1, 1.9, 0.8, 1.2]),
+      activePackages: [
+        { packageId: 'pkg-04', name: 'Work Combo 25GB', quotaGb: 25, quotaLeftGb: 18.2, validityDays: 9 },
+      ],
     },
     {
       msisdn: '085244110099',
@@ -143,6 +174,9 @@ export class DataStoreService {
       activeDays: 24,
       balance: 10000,
       usage: toUsage([9.0, 11.4, 8.2, 12.1, 10.5, 13.0, 9.8]),
+      activePackages: [
+        { packageId: 'legacy-tab', name: 'Max Data Tab 120GB', quotaGb: 120, quotaLeftGb: 88, validityDays: 24 },
+      ],
     },
   ]
 
@@ -193,6 +227,18 @@ export class DataStoreService {
   readonly simNumbers: string[] = ['081277008811', '081277009922', '081355004433']
   readonly orders = new Map<string, OrderRecord>()
   readonly voucherUsed = new Set<string>()
+  readonly packagePurchases: PackagePurchaseRecord[] = []
+
+  private purchaseSeq = 0
+
+  nextPurchaseReference(): string {
+    this.purchaseSeq += 1
+    return `QRIS-${String(this.purchaseSeq).padStart(6, '0')}`
+  }
+
+  nextTransactionId(): string {
+    return `trx-${String(this.transactions.length + 1).padStart(3, '0')}`
+  }
 
   /** Saldo dompet selalu mengikuti line utama (nomor yang sedang login). */
   mainLine(): LineRecord {

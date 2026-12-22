@@ -57,6 +57,8 @@ const MESSAGE_TRANSLATIONS: Record<string, string> = {
   'Metode pembayaran tidak dikenal.': 'Unknown payment method.',
   'Nomor MSISDN tidak ditemukan.': 'MSISDN number not found.',
   'Paket tidak ditemukan.': 'Package not found.',
+  'Paket ini sudah aktif.': 'This package is already active.',
+  'Pembayaran tidak ditemukan.': 'Payment not found.',
   'Anggota keluarga tidak ditemukan.': 'Family member not found.',
   'Nomor perdana tidak tersedia.': 'SIM number is unavailable.',
   'Pesanan tidak ditemukan.': 'Order not found.',
