@@ -1,15 +1,27 @@
-import { Body, Controller, HttpCode, HttpStatus, Post, Res } from '@nestjs/common'
-import type { Response } from 'express'
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req, Res } from '@nestjs/common'
+import type { Request, Response } from 'express'
 import { ApiMessage } from '../common/http/api-message.decorator'
-import { AuthService } from './auth.service'
+import { AuthService, SESSION_COOKIE, SESSION_MAX_AGE_MS } from './auth.service'
 import { LoginDto, RegisterDto, RequestOtpDto, VerifyOtpDto } from './dto/auth.dto'
 
-const SESSION_COOKIE = 'telco_session'
-const SESSION_MAX_AGE_MS = 1000 * 60 * 60 * 8
+function readCookie(cookieHeader: string | undefined, name: string): string | undefined {
+  if (!cookieHeader) return undefined
+  const entry = cookieHeader
+    .split(';')
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${name}=`))
+  return entry ? decodeURIComponent(entry.slice(name.length + 1)) : undefined
+}
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
+
+  @ApiMessage('Session retrieved')
+  @Get('session')
+  session(@Req() req: Request) {
+    return this.authService.sessionFromToken(readCookie(req.headers.cookie, SESSION_COOKIE))
+  }
 
   @ApiMessage('Register success')
   @HttpCode(HttpStatus.OK)
@@ -38,7 +50,7 @@ export class AuthController {
   login(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) {
     const result = this.authService.login(dto)
     // Sesi demo disimpan di HttpOnly cookie, bukan localStorage.
-    res.cookie(SESSION_COOKIE, Buffer.from(`${result.msisdn}:${Date.now()}`).toString('base64url'), {
+    res.cookie(SESSION_COOKIE, this.authService.createSessionToken(result.msisdn), {
       httpOnly: true,
       sameSite: 'lax',
       path: '/',
