@@ -2,6 +2,8 @@ import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/
 import { DataStoreService } from '../common/data/data-store.service'
 import type { LoginDto, RegisterDto, RequestOtpDto, VerifyOtpDto } from './dto/auth.dto'
 
+const DEMO_PASSWORD = 'Phincon123$'
+
 @Injectable()
 export class AuthService {
   constructor(private readonly store: DataStoreService) {}
@@ -26,8 +28,8 @@ export class AuthService {
       if (dto.otp !== '123456') {
         throw new UnauthorizedException('Kode OTP salah. Gunakan 123456 untuk mode demo.')
       }
-    } else if (typeof dto.password !== 'string' || dto.password.length < 8) {
-      throw new UnauthorizedException('Password salah. Minimal 8 karakter (mode demo).')
+    } else if (dto.password !== DEMO_PASSWORD) {
+      throw new UnauthorizedException('Password salah.')
     }
 
     return { name: this.store.profile.name, msisdn: dto.msisdn }

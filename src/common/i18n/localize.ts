@@ -20,8 +20,7 @@ const MESSAGE_TRANSLATIONS: Record<string, string> = {
   'Data tidak valid.': 'Invalid data.',
   'Kode OTP salah. Gunakan 123456 untuk mode demo.': 'Incorrect OTP code. Use 123456 in demo mode.',
   'Nomor berhasil diverifikasi.': 'Number verified successfully.',
-  'Password salah. Minimal 8 karakter (mode demo).':
-    'Incorrect password. Minimum 8 characters (demo mode).',
+  'Password salah.': 'Incorrect password.',
   'Berhasil keluar.': 'Logged out successfully.',
   'Nomor HP wajib diisi.': 'Mobile number is required.',
   'Nomor HP Indonesia tidak valid.': 'Invalid Indonesian mobile number.',

@@ -120,7 +120,7 @@ export class DataStoreService {
       quotaLeftGb: 42.5,
       activeDays: 18,
       balance: 125000,
-      usage: toUsage([4.2, 6.1, 3.8, 5.5, 7.2, 4.9, 6.4]),
+      usage: toUsage([1.8, 2.1, 1.5, 2.4, 2.9, 3.6, 3.2]),
     },
     {
       msisdn: '081399881122',
