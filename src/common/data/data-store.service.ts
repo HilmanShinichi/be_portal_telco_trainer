@@ -72,6 +72,8 @@ export type FamilyMemberRecord = {
   role: string
   msisdn: string
   allocationGb: number
+  /** Kuota yang sudah terpakai anggota ini; sisa selalu dihitung dari alokasi - terpakai. */
+  usedGb: number
 }
 
 export type FamilyRecord = {
@@ -218,9 +220,10 @@ export class DataStoreService {
   readonly family: FamilyRecord = {
     totalGb: 100,
     members: [
-      { id: 'fam-1', name: 'Budi Santoso', role: 'Admin', msisdn: '081234567890', allocationGb: 45 },
-      { id: 'fam-2', name: 'Siti Aminah', role: 'Anggota', msisdn: '081288776655', allocationGb: 30 },
-      { id: 'fam-3', name: 'Raka Pratama', role: 'Anggota', msisdn: '085711223344', allocationGb: 25 },
+      // Angka mengikuti screen Stitch: alokasi 40/35/25 (=100), terpakai 18/12/6 (=36).
+      { id: 'fam-1', name: 'Budi Santoso', role: 'Admin', msisdn: '081234567890', allocationGb: 40, usedGb: 18 },
+      { id: 'fam-2', name: 'Siti Aminah', role: 'Anggota', msisdn: '081300001234', allocationGb: 35, usedGb: 12 },
+      { id: 'fam-3', name: 'Raka Pratama', role: 'Anggota', msisdn: '085700009876', allocationGb: 25, usedGb: 6 },
     ],
   }
 
@@ -238,6 +241,14 @@ export class DataStoreService {
 
   nextTransactionId(): string {
     return `trx-${String(this.transactions.length + 1).padStart(3, '0')}`
+  }
+
+  nextFamilyMemberId(): string {
+    const highest = this.family.members.reduce((max, member) => {
+      const numeric = Number(member.id.replace(/\D/g, ''))
+      return Number.isFinite(numeric) ? Math.max(max, numeric) : max
+    }, 0)
+    return `fam-${highest + 1}`
   }
 
   /** Saldo dompet selalu mengikuti line utama (nomor yang sedang login). */

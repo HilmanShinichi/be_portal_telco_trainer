@@ -60,6 +60,11 @@ const MESSAGE_TRANSLATIONS: Record<string, string> = {
   'Paket ini sudah aktif.': 'This package is already active.',
   'Pembayaran tidak ditemukan.': 'Payment not found.',
   'Anggota keluarga tidak ditemukan.': 'Family member not found.',
+  'Nomor ini sudah menjadi anggota keluarga.': 'This number is already a family member.',
+  'Alokasi kuota harus bilangan bulat (GB).': 'Quota allocation must be a whole number (GB).',
+  'Alokasi anggota tidak boleh duplikat.': 'Family member allocations cannot be duplicated.',
+  'Alokasi tidak boleh kurang dari kuota yang sudah terpakai.':
+    'Allocation cannot be less than quota already used.',
   'Nomor perdana tidak tersedia.': 'SIM number is unavailable.',
   'Pesanan tidak ditemukan.': 'Order not found.',
   'Kode voucher sudah kedaluwarsa.': 'Voucher code has expired.',
