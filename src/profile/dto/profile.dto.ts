@@ -25,6 +25,12 @@ export class UpdateProfileDto {
   email?: string
 }
 
+export class UpdateIdentityDto {
+  @IsString({ message: 'NIK wajib diisi.' })
+  @Matches(/^\d{16}$/, { message: 'NIK harus 16 digit angka.' })
+  nik!: string
+}
+
 export class UpdateFamilyAllocationDto {
   @IsNumber({}, { message: 'Alokasi kuota tidak valid.' })
   @Min(0, { message: 'Alokasi kuota tidak valid.' })

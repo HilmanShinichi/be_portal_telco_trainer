@@ -213,7 +213,7 @@ export class DataStoreService {
     name: 'Budi Santoso',
     email: 'budi.santoso@example.com',
     msisdn: '081234567890',
-    nikMasked: '••••••••••••1234',
+    nikMasked: '32••••••••••0001',
     nikVerified: true,
   }
 

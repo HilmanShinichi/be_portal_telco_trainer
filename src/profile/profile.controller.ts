@@ -15,6 +15,7 @@ import {
   AddFamilyMemberDto,
   UpdateFamilyAllocationDto,
   UpdateFamilyAllocationsDto,
+  UpdateIdentityDto,
   UpdateProfileDto,
 } from './dto/profile.dto'
 
@@ -37,6 +38,15 @@ export class ProfileController {
     if (dto.email !== undefined) {
       this.store.profile.email = dto.email.trim()
     }
+    return this.store.profile
+  }
+
+  @ApiMessage('Update identity success')
+  @Patch('identity')
+  updateIdentity(@Body() dto: UpdateIdentityDto) {
+    // NIK hanya dipakai untuk verifikasi demo; nilai mentah tidak pernah disimpan.
+    this.store.profile.nikMasked = `${dto.nik.slice(0, 2)}${'•'.repeat(10)}${dto.nik.slice(-4)}`
+    this.store.profile.nikVerified = true
     return this.store.profile
   }
 
